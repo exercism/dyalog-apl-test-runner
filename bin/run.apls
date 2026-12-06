@@ -1,0 +1,8 @@
+⍝ Runs the tests of the solution in SOLUTION_DIR and writes OUTPUT_DIR/results.json.
+⍝ bin/run.sh starts this script with: dyalog -script bin/run.apls
+(runner solution output)←{2⎕NQ#'GetEnvironment'⍵}¨'RUNNER_DIR' 'SOLUTION_DIR' 'OUTPUT_DIR'
+⎕SE.⎕FIX'file://',runner,'/APLSource/Runner.apln'
+json←(⎕JSON⍠'Compact' 0)⎕SE.Runner.Run solution
+⍝ ⎕JSON separates lines with carriage returns
+(⊂(⎕UCS 10)@(=∘(⎕UCS 13))json,⎕UCS 10)⎕NPUT(output,'/results.json')1
+⎕OFF

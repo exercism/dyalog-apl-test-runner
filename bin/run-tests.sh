@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
 # Synopsis:
-# Test the test runner by running it against a predefined set of solutions 
+# Test the test runner by running it against a predefined set of solutions
 # with an expected output.
 
 # Output:
@@ -12,22 +12,21 @@
 # ./bin/run-tests.sh
 
 exit_code=0
-echo "current directory ${PWD}"
 
 # Iterate over all test directories
 for test_dir in tests/*; do
     test_dir_name=$(basename "${test_dir}")
     test_dir_path=$(realpath "${test_dir}")
-    test_out_path="/tmp/${test_dir_name}"
-    # Let Dyalog create the files to avoid its stdout (⎕←) length limit
-    bin/run.sh "$test_dir_name" "${test_dir_path}" "${test_out_path}"
+    results_dir="/tmp/test-runner-tests/${test_dir_name}"
+
+    bin/run.sh "${test_dir_name}" "${test_dir_path}" "${results_dir}"
 
     file="results.json"
     expected_file="expected_${file}"
 
     echo "${test_dir_name}: comparing ${file} to ${expected_file}"
 
-    if ! diff "${test_out_path}/${file}" "${test_dir_path}/${expected_file}"; then
+    if ! diff "${results_dir}/${file}" "${test_dir_path}/${expected_file}"; then
         exit_code=1
     fi
 done

@@ -2,22 +2,20 @@
   "status": "fail",
   "tests": [
     {
-      "message": "",
-      "name": "Test_Fail_1",
+      "name": "year not divisible by 4",
       "status": "pass",
-      "test_code": "     ∇ r←Test_Fail_1\r[1]    r←0≡Fail ⍬\r     ∇"
+      "test_code": "0 Expect Leap 2015"
     },
     {
-      "message": "Test failed.",
-      "name": "Test_Fail_2",
+      "name": "year divisible by 4 not by 100",
+      "status": "pass",
+      "test_code": "1 Expect Leap 1996"
+    },
+    {
+      "message": "Expected:\n    0\nActual:\n    1",
+      "name": "year divisible by 100 not by 400",
       "status": "fail",
-      "test_code": "     ∇ r←Test_Fail_2\r[1]    r←1≡Fail ⍬\r     ∇"
-    },
-    {
-      "message": "",
-      "name": "Test_Fail_3",
-      "status": "pass",
-      "test_code": "     ∇ r←Test_Fail_3\r[1]    r←0≡Fail ⍬\r     ∇"
+      "test_code": "0 Expect Leap 2100"
     }
   ],
   "version": 2
