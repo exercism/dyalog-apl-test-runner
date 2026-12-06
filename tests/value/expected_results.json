@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "tests": [
+    {
+      "name": "say hi",
+      "status": "pass",
+      "test_code": "'Hello, World!' Expect ##.HelloWorld"
+    }
+  ],
+  "version": 2
+}

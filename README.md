@@ -8,7 +8,8 @@ The runner is written in Dyalog APL. `bin/run.sh` starts the interpreter on `bin
 
 The runner reads the exercise's `.meta/config.json` to find the solution files and the test files.
 It fixes the solution files in `#`, and each test file becomes a namespace in `#`.
-Each test file sets `⎕PATH←'##'`, so that its tests can call the solution.
+A solution can also be an `.apla` file, which holds the value of a variable in array notation. The runner reads it with the array notation tools that Dyalog's session uses (`StartupSession/Dyalog/Array.apln`).
+Each test file sets `⎕PATH←'##'`, so that its tests can call the solution's functions. `⎕PATH` doesn't find variables, so a test refers to a variable as `##.Name`.
 
 The tests follow the conventions of [DTest][dtest], so students can run them with `]DTest`:
 

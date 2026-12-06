@@ -43,9 +43,20 @@
     ∇
 
     Fix←{
-    ⍝ Fixes file ⍵ of directory ⍺ in # → 1 and the names it defined, or 0 and the error
+    ⍝ Defines the contents of file ⍵ of directory ⍺ in # → 1 and the names it defined, or 0 and the error
         0::0(⍵,': ',ErrorText ⍬)
-        1(2 #.⎕FIX'file://',⍺,⍵)
+        '.apla'≢3⊃⎕NPARTS ⍵:1(2 #.⎕FIX'file://',⍺,⍵)
+        ⍝ An .apla file holds the value of the variable named by the file, in array notation
+        name←2⊃⎕NPARTS ⍵
+        value←Deserialise⊃⎕NGET(⍺,⍵)1
+        1(,⊂name)⊣⍎'#.',name,'←value'
+    }
+
+    Deserialise←{
+    ⍝ Uses the array notation tools of Dyalog's session, which the runner loads from the same file
+        0<⎕NC'⎕SE.Array':⎕SE.Array.Deserialise ⍵
+        _←⎕SE.⎕FIX'file://',(2⎕NQ #'GetEnvironment' 'DYALOG'),'/StartupSession/Dyalog/Array.apln'
+        ⎕SE.Array.Deserialise ⍵
     }
 
     ∇ tests←Tests ns;src;found;names
