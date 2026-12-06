@@ -1,3 +1,0 @@
- r←Test_Error
- r←3+   ⍝ SYNTAX ERROR
- 

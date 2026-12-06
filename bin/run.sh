@@ -21,14 +21,18 @@ if [ -z "$1" ] || [ -z "$2" ] || [ -z "$3" ]; then
     exit 1
 fi
 
+# Create the output directory if it doesn't exist
+mkdir -p "$3"
+
 slug="$1"
 solution_dir=$(realpath "${2%/}")
 output_dir=$(realpath "${3%/}")
-results_file="${output_dir}/results.json"
+runner_dir=$(realpath "$(dirname "$0")/..")
 
-# Create the output directory if it doesn't exist
-mkdir -p "${output_dir}"
+echo "${slug}: testing..."
 
-echo "Testing ${slug}..."
+# The student's code may write to the session, so keep that output away from the terminal
+RUNNER_DIR="${runner_dir}" SOLUTION_DIR="${solution_dir}" OUTPUT_DIR="${output_dir}" \
+    dyalog -script "${runner_dir}/bin/run.apls" > /dev/null
 
-SLUG="$slug" SOLN="$solution_dir" OUTDIR="$output_dir" OUTFILE="$results_file" ./bin/dyalog-apl-runner.apls
+echo "${slug}: done"

@@ -1,3 +1,0 @@
- r←Test_Error_3
- ⎕SIGNAL⊂('EN' 505)('Message' 'Custom Error')('Vendor' 'Dyalog test runner tests')
- 

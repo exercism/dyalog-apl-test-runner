@@ -1,0 +1,111 @@
+:Namespace Runner
+⍝ Runs the tests of an Exercism Dyalog APL solution.
+⍝ Run returns a namespace that ⎕JSON turns into results.json (version 2 of the test runner interface).
+⍝
+⍝ The tests follow the DTest conventions, so students can run them with ]DTest:
+⍝ every function named test_* is a test. It passes if it returns '' (an empty character vector),
+⍝ fails if it returns anything else (the failure message), and errors if it signals an error.
+
+    ⎕IO ⎕ML←1 1
+    NL←⎕UCS 10
+
+    ∇ r←Run dir;files;loaded;tests;s
+    ⍝ dir: the solution directory
+      r←⎕NS''
+      r.version←2
+      dir,←'/'↓⍨'/'=⊃⌽dir
+      :Trap 0
+          files←(⎕JSON⊃⎕NGET dir,'.meta/config.json').files.(solution test)
+      :Else
+          r.(status message)←'error' 'Could not read the exercise''s .meta/config.json file.'
+          →0
+      :EndTrap
+
+      ⍝ The solution files are fixed in #, and each test file becomes a namespace in #.
+      ⍝ The test files set ⎕PATH←'##' so that their tests can call the solution.
+      loaded←dir∘Fix¨⊃,/files
+      :If ~∧/⊃¨loaded
+          r.(status message)←'error'(2⊃⊃loaded/⍨~⊃¨loaded)
+          →0
+      :EndIf
+
+      tests←⊃,/Tests¨#⍎¨⊃¨2⊃¨(≢⊃files)↓loaded
+      :If 0=≢tests
+          r.(status message)←'error'('No functions named test_* were found in ',⊃{⍺,', ',⍵}/2⊃files)
+          →0
+      :EndIf
+      r.tests←tests
+      s←tests.status
+      r.status←⊃((∧/s∊⊂'pass'),(∧/s∊⊂'error'),1)/'pass' 'error' 'fail'
+      :If 'error'≡r.status
+          r.message←⊃tests.message
+      :EndIf
+    ∇
+
+    Fix←{
+    ⍝ Fixes file ⍵ of directory ⍺ in # → 1 and the names it defined, or 0 and the error
+        0::0(⍵,': ',ErrorText ⍬)
+        1(2 #.⎕FIX'file://',⍺,⍵)
+    }
+
+    ∇ tests←Tests ns;src;found;names
+    ⍝ The results of the test_* functions in namespace ns, in the order of its source
+      src←⎕SRC ns
+      found←'^\s*(?:∇\s*(?:[\w∆⍙]+\s*←\s*)?)?(test_[\w∆⍙]+)'⎕S'\1'⊢src
+      names←{⍵⌿⍨(⊂'test_')≡¨5↑¨⍵}ns.⎕NL ¯3
+      tests←src∘(ns Test)¨(found∩names),names~found
+    ∇
+
+    Test←{
+    ⍝ ⍺: source lines, ⍵: test name, ⍺⍺: the test namespace → the result of the test
+        t←⎕NS''
+        t.name←' '@('_'∘=)5↓⍵
+        t.test_code←⍺ Code ⍵
+        t.(status message)←⍺⍺ Execute ⍵
+        ''≡t.message:t⊣t.⎕EX'message'
+        t
+    }
+
+    Execute←{
+    ⍝ Runs test function ⍵ of namespace ⍺ → status and message
+        0 1000::'error'(ErrorText ⍬)
+        r←⍺{0=1 2⊃⍺.⎕AT ⍵:⍺⍎⍵ ⋄ (⍺⍎⍵)⍬}⍵
+        ''≡r:'pass' ''
+        'fail'(Text r)
+    }
+
+    ErrorText←{
+    ⍝ The error in ⎕DMX, as the session shows it
+        (dm msg)←⎕DMX.(DM Message)
+        1↓∊NL,¨(⊂(⊃dm),(': '/⍨×≢msg),msg),1↓dm
+    }
+
+    Text←{
+    ⍝ A failure message from any array
+        (1≥≢⍴⍵)∧' '≡⊃0⍴⍵:,⍕⍵
+        1↓∊NL,¨{⍵↓⍨-+/∧\⌽' '=⍵}¨↓⍕⍵
+    }
+
+    Code←{
+    ⍝ The body of function ⍵, as written in source lines ⍺
+        Matches←{0<≢⍺⎕S 0⊢⍵}
+        i←⊃⍸(⊂'^\s*(?:∇\s*(?:[\w∆⍙]+\s*←\s*)?)?',⍵,'\b')Matches¨⍺
+        0=i:''
+        '∇'=⊃(i⊃⍺)~' ':Dedent{⍵↑⍨¯1+⊃⍸(⊂'^\s*∇')Matches¨⍵,⊂'∇'}i↓⍺
+        lines←(i-1)↓⍺
+        depth←+\{-/+/'{}'∘.=('''[^'']*''|⍝.*'⎕R'')⍵}¨lines
+        body←∊NL,¨(⊃⍸depth≤0)↑lines
+        body←⌽(⌽body)↓⍨(⌽body)⍳'}'
+        Dedent NL(≠⊆⊢)body↓⍨body⍳'{'
+    }
+
+    Dedent←{
+    ⍝ Joins lines ⍵, without blank lines at either end and without their common indentation
+        lines←{⍵↓⍨-+/∧\⌽' '=⍵}¨⍵
+        lines←{⍵/⍨(∨\b)∧⌽∨\⌽b←0<≢¨⍵}lines
+        0=≢lines:''
+        n←⌊/{+/∧\' '=⍵}¨lines/⍨0<≢¨lines
+        1↓∊NL,¨n↓¨lines
+    }
+
+:EndNamespace

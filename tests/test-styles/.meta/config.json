@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "iHiD"
+  ],
+  "files": {
+    "solution": [
+      "IsEven.aplf"
+    ],
+    "test": [
+      "IsEven_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ]
+  },
+  "blurb": "Smoke test"
+}

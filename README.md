@@ -2,21 +2,35 @@
 
 The Docker image to automatically run tests on Dyalog APL solutions submitted to [Exercism].
 
-## Developing the Runner
-The runner consists of functions in the **APLSource** directory. It is developed using Link.
+## How the runner works
 
-In Dyalog:
+The runner is written in Dyalog APL. `bin/run.sh` starts the interpreter on `bin/run.apls`, which loads the `Runner` namespace from `APLSource/Runner.apln`, runs the tests and writes `results.json`.
+
+The runner reads the exercise's `.meta/config.json` to find the solution files and the test files.
+It fixes the solution files in `#`, and each test file becomes a namespace in `#`.
+Each test file sets `⎕PATH←'##'`, so that its tests can call the solution.
+
+The tests follow the conventions of [DTest][dtest], so students can run them with `]DTest`:
+
+- Every function with a name that starts with `test_` is a test.
+- A test passes if it returns an empty character vector.
+- A test fails if it returns anything else. The runner reports what it returned as the message.
+- A test errors if it signals an error. The runner reports the error as the Dyalog session shows it.
+
+The runner reports the tests in the order of the test file.
+It makes each test's name from its function name (`test_lowercase_words` becomes "lowercase words"), and takes its `test_code` from the body of the function, as written in the test file.
+
+If every test errors, or the runner can't load a file, the overall status is `error`.
+
+The Docker image holds only the Dyalog interpreter, copied from Dyalog's own image onto a minimal Debian image.
+The interpreter starts without a session (no SALT or Link), so it works on a read-only file system.
+
+To work on the runner, link the `APLSource` folder in a clear Dyalog session:
 
 ```apl
-]LINK.Create # APLSource
+      ]LINK.Create # APLSource
+      Runner.Run '/path/to/solution'
 ```
-
-The `Run` function is the interface that simply returns JSON text of the results object. The script **bin/dylaog-apl-runner.apls** gets parameters from the command line and outputs the result of the `Run` function to the file specified.
-
-## Design
-This implementation of the version 2 test runner interface allows multiple tests: one APL function per test. This is one **.aplf** file per function, which allows natural development and debugging using [Link](https://dyalog.github.io/link).
-
-The tests make use of an `Assert` function which takes a left argument that is the message to be displayed to the user in case the test case fails. In this way, a single test function can test multiple aspects of an exercise and usefully report failures back to the user.
 
 ## Run the test runner
 
@@ -75,3 +89,4 @@ Bear in mind though that the performance on Exercism's production servers is oft
 [test-runners]: https://github.com/exercism/docs/tree/main/building/tooling/test-runners
 [golden]: https://ro-che.info/articles/2017-12-04-golden-tests
 [exercism]: https://exercism.org
+[dtest]: https://github.com/Dyalog/DBuildTest/wiki/DTest

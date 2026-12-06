@@ -1,0 +1,37 @@
+:Namespace IsEven_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/exercise
+⍝     ]DTest IsEven_tests
+
+    ⎕PATH←'##'
+
+    test_zero_is_even←{
+        ⍝ A multi-line test
+        n←0
+        1 Expect IsEven n
+    }
+
+    ∇ r←test_a_tradfn_test
+      r←0 Expect IsEven 3
+    ∇
+
+    ∇ r←test_a_monadic_tradfn_test dummy
+      r←1 Expect IsEven 4
+    ∇
+
+    test_vectors←{(1 0 1)Expect IsEven 2 3 4}
+
+    test_matrices←{(2 2⍴1 0 1 1)Expect IsEven 2 2⍴2 3 4 6}
+
+    test_returns_a_message←{'This is not an empty character vector'}
+
+    ⍝ This line mentions test_zero_is_even but doesn't define a test
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

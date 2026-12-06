@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "tests": [
+    {
+      "name": "year not divisible by 4",
+      "status": "pass",
+      "test_code": "0 Expect Leap 2015"
+    },
+    {
+      "name": "year divisible by 4 not by 100",
+      "status": "pass",
+      "test_code": "1 Expect Leap 1996"
+    },
+    {
+      "name": "year divisible by 100 not by 400",
+      "status": "pass",
+      "test_code": "0 Expect Leap 2100"
+    }
+  ],
+  "version": 2
+}

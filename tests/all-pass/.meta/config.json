@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "iHiD"
+  ],
+  "files": {
+    "solution": [
+      "Leap.aplf"
+    ],
+    "test": [
+      "Leap_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ]
+  },
+  "blurb": "Smoke test"
+}
