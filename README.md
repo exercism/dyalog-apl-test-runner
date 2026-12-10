@@ -7,8 +7,10 @@ The Docker image to automatically run tests on Dyalog APL solutions submitted to
 The runner is written in Dyalog APL. `bin/run.sh` starts the interpreter on `bin/run.apls`, which loads the `Runner` namespace from `APLSource/Runner.apln`, runs the tests and writes `results.json`.
 
 The runner reads the exercise's `.meta/config.json` to find the solution files and the test files.
-It fixes the solution files in `#`, and each test file becomes a namespace in `#`.
-Each test file sets `⎕PATH←'##'`, so that its tests can call the solution.
+Each solution file defines a namespace, such as `Leap`, that holds the student's functions.
+The runner fixes the solution files and the test files in `#`, so each one becomes a namespace in `#`.
+The tests call the solution by its full name, such as `##.Leap.Leap 2000`.
+Because the solution is in a namespace, it can define a function tacitly, such as `Leap←0≠.=4 100 400∘.|⊢`.
 
 The tests follow the conventions of [DTest][dtest], so students can run them with `]DTest`:
 

@@ -3,11 +3,9 @@
 ⍝     ]LINK.Create # /path/to/exercise
 ⍝     ]DTest Leap_tests
 
-    ⎕PATH←'##'
-
-    test_year_not_divisible_by_4←{0 Expect Leap 2015}
-    test_year_divisible_by_4_not_by_100←{1 Expect Leap 1996}
-    test_year_divisible_by_100_not_by_400←{0 Expect Leap 2100}
+    test_year_not_divisible_by_4←{0 Expect ##.Leap.Leap 2015}
+    test_year_divisible_by_4_not_by_100←{1 Expect ##.Leap.Leap 1996}
+    test_year_divisible_by_100_not_by_400←{0 Expect ##.Leap.Leap 2100}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

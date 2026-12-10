@@ -1,0 +1,17 @@
+:Namespace Leap_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/exercise
+⍝     ]DTest Leap_tests
+
+    test_year_not_divisible_by_4←{0 Expect ##.Leap.Leap 2015}
+    test_year_divisible_by_4_not_by_100←{1 Expect ##.Leap.Leap 1996}
+    test_year_divisible_by_100_not_by_400←{0 Expect ##.Leap.Leap 2100}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

@@ -3,25 +3,23 @@
 ⍝     ]LINK.Create # /path/to/exercise
 ⍝     ]DTest IsEven_tests
 
-    ⎕PATH←'##'
-
     test_zero_is_even←{
         ⍝ A multi-line test
         n←0
-        1 Expect IsEven n
+        1 Expect ##.IsEven.IsEven n
     }
 
     ∇ r←test_a_tradfn_test
-      r←0 Expect IsEven 3
+      r←0 Expect ##.IsEven.IsEven 3
     ∇
 
     ∇ r←test_a_monadic_tradfn_test dummy
-      r←1 Expect IsEven 4
+      r←1 Expect ##.IsEven.IsEven 4
     ∇
 
-    test_vectors←{(1 0 1)Expect IsEven 2 3 4}
+    test_vectors←{(1 0 1)Expect ##.IsEven.IsEven 2 3 4}
 
-    test_matrices←{(2 2⍴1 0 1 1)Expect IsEven 2 2⍴2 3 4 6}
+    test_matrices←{(2 2⍴1 0 1 1)Expect ##.IsEven.IsEven 2 2⍴2 3 4 6}
 
     test_returns_a_message←{'This is not an empty character vector'}
 

@@ -1,0 +1,5 @@
+:Namespace Leap
+
+    IsLeap←{0≠.=4 100 400∘.|⍵}
+
+:EndNamespace

@@ -1,0 +1,5 @@
+:Namespace Leap
+
+    Leap←{0.5}
+
+:EndNamespace

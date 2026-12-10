@@ -4,27 +4,27 @@
     {
       "name": "zero is even",
       "status": "pass",
-      "test_code": "⍝ A multi-line test\nn←0\n1 Expect IsEven n"
+      "test_code": "⍝ A multi-line test\nn←0\n1 Expect ##.IsEven.IsEven n"
     },
     {
       "name": "a tradfn test",
       "status": "pass",
-      "test_code": "r←0 Expect IsEven 3"
+      "test_code": "r←0 Expect ##.IsEven.IsEven 3"
     },
     {
       "name": "a monadic tradfn test",
       "status": "pass",
-      "test_code": "r←1 Expect IsEven 4"
+      "test_code": "r←1 Expect ##.IsEven.IsEven 4"
     },
     {
       "name": "vectors",
       "status": "pass",
-      "test_code": "(1 0 1)Expect IsEven 2 3 4"
+      "test_code": "(1 0 1)Expect ##.IsEven.IsEven 2 3 4"
     },
     {
       "name": "matrices",
       "status": "pass",
-      "test_code": "(2 2⍴1 0 1 1)Expect IsEven 2 2⍴2 3 4 6"
+      "test_code": "(2 2⍴1 0 1 1)Expect ##.IsEven.IsEven 2 2⍴2 3 4 6"
     },
     {
       "message": "This is not an empty character vector",
