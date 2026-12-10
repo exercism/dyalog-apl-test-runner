@@ -21,8 +21,8 @@
           →0
       :EndTrap
 
-      ⍝ The solution files are fixed in #, and each test file becomes a namespace in #.
-      ⍝ The test files set ⎕PATH←'##' so that their tests can call the solution.
+      ⍝ Each solution file and each test file becomes a namespace in #.
+      ⍝ The tests call the solution by its full name, such as ##.Leap.Leap.
       loaded←dir∘Fix¨⊃,/files
       :If ~∧/⊃¨loaded
           r.(status message)←'error'(2⊃⊃loaded/⍨~⊃¨loaded)

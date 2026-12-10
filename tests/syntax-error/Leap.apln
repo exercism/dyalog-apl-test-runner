@@ -1,0 +1,7 @@
+:Namespace Leap
+
+    ∇ r←Leap year
+    r←0=4|year)
+    ∇
+
+:EndNamespace

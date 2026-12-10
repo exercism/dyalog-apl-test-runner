@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "erikschierboom"
+  ],
+  "files": {
+    "solution": [
+      "Leap.apln"
+    ],
+    "test": [
+      "Leap_tests.apln"
+    ],
+    "example": [
+      ".meta/example.apln"
+    ]
+  },
+  "blurb": "Smoke test"
+}

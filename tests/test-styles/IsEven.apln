@@ -1,0 +1,5 @@
+:Namespace IsEven
+
+    IsEven←{0=2|⍵}
+
+:EndNamespace

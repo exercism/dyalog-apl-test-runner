@@ -3,8 +3,6 @@
 ⍝     ]LINK.Create # /path/to/exercise
 ⍝     ]DTest Leap_tests
 
-    ⎕PATH←'##'
-
     Helper←{⍵}
 
     Expect←{
