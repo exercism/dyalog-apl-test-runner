@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "tests": [
+    {
+      "name": "returns the total number of grains on the board",
+      "status": "pass",
+      "test_code": "'18446744073709551615' Expect ##.Grains.Total ⍬"
+    }
+  ],
+  "version": 2
+}

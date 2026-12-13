@@ -26,6 +26,9 @@ If every test errors, or the runner can't load a file, the overall status is `er
 
 The Docker image holds only the Dyalog interpreter, copied from Dyalog's own image onto a minimal Debian image.
 The interpreter starts without a session (no SALT or Link), so it works on a read-only file system.
+The image also has a `dfns` workspace that holds only [`big`][big], Dyalog's operator for arithmetic on large integers.
+Solutions load it as they would in a Dyalog session, with `'big'⎕CY'dfns'`.
+`bin/build-dfns.apls` builds this workspace from Dyalog's full `dfns` workspace when the image is built.
 
 To work on the runner, link the `APLSource` folder in a clear Dyalog session:
 
@@ -92,3 +95,4 @@ Bear in mind though that the performance on Exercism's production servers is oft
 [golden]: https://ro-che.info/articles/2017-12-04-golden-tests
 [exercism]: https://exercism.org
 [dtest]: https://github.com/Dyalog/DBuildTest/wiki/DTest
+[big]: https://dfns.dyalog.com/n_big.htm

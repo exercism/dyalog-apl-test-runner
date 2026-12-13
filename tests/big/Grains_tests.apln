@@ -1,0 +1,15 @@
+:Namespace Grains_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/exercise
+⍝     ]DTest Grains_tests
+
+    test_returns_the_total_number_of_grains_on_the_board←{'18446744073709551615' Expect ##.Grains.Total ⍬}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

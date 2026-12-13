@@ -1,0 +1,8 @@
+:Namespace Grains
+    'big'⎕CY'dfns'
+
+    Total←{
+        ({⍵ +big ⍵}⍣64⊢1) -big 1
+    }
+
+:EndNamespace

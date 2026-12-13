@@ -1,0 +1,5 @@
+⍝ Saves a dfns workspace that holds only big, so that solutions can load it as in a Dyalog session: 'big'⎕CY'dfns'
+⍝ The full dfns workspace would add about 6 MB to the image.
+'big'⎕CY'dfns'
+⎕SAVE'/tmp/dfns.dws'
+⎕OFF

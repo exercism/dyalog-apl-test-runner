@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "erikschierboom"
+  ],
+  "files": {
+    "solution": [
+      "Grains.apln"
+    ],
+    "test": [
+      "Grains_tests.apln"
+    ],
+    "example": [
+      ".meta/example.apln"
+    ]
+  },
+  "blurb": "Smoke test"
+}
