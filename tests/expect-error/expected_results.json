@@ -1,0 +1,28 @@
+{
+  "status": "fail",
+  "tests": [
+    {
+      "name": "long different strands",
+      "status": "pass",
+      "test_code": "9 Expect 'GGACGGATTCTG' ##.Hamming.Hamming 'AGGACGGATTCT'"
+    },
+    {
+      "name": "disallow first strand longer",
+      "status": "pass",
+      "test_code": "'AATG' (##.Hamming.Hamming ExpectError 11) 'AAA'"
+    },
+    {
+      "message": "Expected:\n    error 11: DOMAIN ERROR\nActual:\n    error 5: LENGTH ERROR",
+      "name": "disallow second strand longer",
+      "status": "fail",
+      "test_code": "'ATA' (##.Hamming.Hamming ExpectError 11) 'AGTG'"
+    },
+    {
+      "message": "Expected:\n    error 11: DOMAIN ERROR\nActual:\n    no error, and the result:\n    0",
+      "name": "disallow empty first strand",
+      "status": "fail",
+      "test_code": "'' (##.Hamming.Hamming ExpectError 11) ,'G'"
+    }
+  ],
+  "version": 2
+}

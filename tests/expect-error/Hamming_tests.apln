@@ -1,0 +1,29 @@
+:Namespace Hamming_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/exercise
+⍝     ]DTest Hamming_tests
+
+    test_long_different_strands←{9 Expect 'GGACGGATTCTG' ##.Hamming.Hamming 'AGGACGGATTCT'}
+    test_disallow_first_strand_longer←{'AATG' (##.Hamming.Hamming ExpectError 11) 'AAA'}
+    test_disallow_second_strand_longer←{'ATA' (##.Hamming.Hamming ExpectError 11) 'AGTG'}
+    test_disallow_empty_first_strand←{'' (##.Hamming.Hamming ExpectError 11) ,'G'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
+        ⍺←⊢
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
+    }
+
+:EndNamespace

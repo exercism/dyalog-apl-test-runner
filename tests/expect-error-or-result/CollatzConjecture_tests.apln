@@ -1,0 +1,32 @@
+:Namespace CollatzConjecture_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/exercise
+⍝     ]DTest CollatzConjecture_tests
+
+    test_even_and_odd_steps←{9 Expect ##.CollatzConjecture.CollatzConjecture 12}
+    test_zero_is_an_error←{(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 ¯1) 0}
+    test_large_negative_value_is_an_error←{(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 ¯1) ¯15}
+    test_negative_value_is_an_error←{(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 ¯1) ¯5}
+    test_small_negative_value_is_an_error←{(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 ¯1) ¯1}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ExpectErrorOrResult←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⊃⍵⍵ or returns the result 2⊃⍵⍵, and a failure message if it does neither
+        ⍺←⊢
+        (n sentinel)←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Or←{0=≢⍵:Lines'or an empty result' ⋄ (Lines'or the result:'),Lines ⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(Or sentinel),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        sentinel≡result:''
+        Fail(Lines'no error, and the result:'),Lines result
+    }
+
+:EndNamespace

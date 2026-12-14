@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "erikschierboom"
+  ],
+  "files": {
+    "solution": [
+      "CollatzConjecture.apln"
+    ],
+    "test": [
+      "CollatzConjecture_tests.apln"
+    ],
+    "example": [
+      ".meta/example.apln"
+    ]
+  },
+  "blurb": "Smoke test"
+}

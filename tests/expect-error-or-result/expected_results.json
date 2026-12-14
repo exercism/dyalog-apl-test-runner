@@ -1,0 +1,33 @@
+{
+  "status": "fail",
+  "tests": [
+    {
+      "name": "even and odd steps",
+      "status": "pass",
+      "test_code": "9 Expect ##.CollatzConjecture.CollatzConjecture 12"
+    },
+    {
+      "name": "zero is an error",
+      "status": "pass",
+      "test_code": "(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 ¯1) 0"
+    },
+    {
+      "name": "large negative value is an error",
+      "status": "pass",
+      "test_code": "(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 ¯1) ¯15"
+    },
+    {
+      "message": "Expected:\n    error 11: DOMAIN ERROR\n    or the result:\n    ¯1\nActual:\n    error 3: INDEX ERROR",
+      "name": "negative value is an error",
+      "status": "fail",
+      "test_code": "(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 ¯1) ¯5"
+    },
+    {
+      "message": "Expected:\n    error 11: DOMAIN ERROR\n    or the result:\n    ¯1\nActual:\n    no error, and the result:\n    0",
+      "name": "small negative value is an error",
+      "status": "fail",
+      "test_code": "(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 ¯1) ¯1"
+    }
+  ],
+  "version": 2
+}

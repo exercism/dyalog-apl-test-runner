@@ -1,0 +1,9 @@
+:Namespace Hamming
+
+    Hamming←{
+        0=≢⍺:0
+        (≢⍺)>≢⍵:⎕SIGNAL 11
+        +/⍺≠⍵
+    }
+
+:EndNamespace
